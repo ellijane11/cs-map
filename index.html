@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A map of computer science</title>
+<meta name="claude:search" content="An interactive roadmap of computer science drawn as an old pen-and-ink atlas, with 135 concepts in 19 realms joined by prerequisite roads. Mark concepts as learned and the map is painted in like an illuminated manuscript, new places open, and it suggests what to study next. Pick a destination to see every step on the way. A skill tree, learning tracker and curriculum map.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400..700&family=Grenze+Gotisch:wght@700&family=Texturina:opsz,wght@12..72,500..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="chart">
+  <svg id="map" role="img" aria-label="Map of computer science. Every place on it is also listed under All realms in the side panel."></svg>
+  <div id="find">
+    <input id="q" type="search" placeholder="Find a concept" aria-label="Find a concept" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <ul id="hits" role="listbox" hidden></ul>
+  </div>
+  <div id="tools">
+    <button id="zin" aria-label="Zoom in">+</button>
+    <button id="zout" aria-label="Zoom out">−</button>
+    <button id="fit">Whole map</button>
+    <button id="fog" aria-pressed="false">Name every place</button>
+  </div>
+  <div id="toast" role="status" hidden></div>
+</main>
+<aside id="page">
+  <header>
+    <svg id="sprig" aria-hidden="true"></svg>
+    <h1>A map of computer science</h1>
+    <div id="tally"></div>
+    <nav><button id="tab-next" data-tab="next">Where next</button><button id="tab-realms" data-tab="realms">All realms</button></nav>
+  </header>
+  <section id="sheet" tabindex="-1"></section>
+</aside>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
